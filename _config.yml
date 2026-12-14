@@ -23,7 +23,7 @@ repository               : "taeyong-song/taeyong-song.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile-540.webp"
+  avatar           : "tae-yong-song.webp"
   name             : "Tae Yong Song"
   name_ko          : "송태용"
   role             : "Ph.D. Student"
