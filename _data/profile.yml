@@ -17,11 +17,11 @@ about:
   - I combine **building physics** and **machine learning** to predict indoor temperatures and estimate how much energy individual building systems use, even when only a few sensors are available.
 
 research_interests:
-  - LLM
+  - Building Performance Simulation
   - Reliable AI
   - Building Energy & Thermal Performance
-  - Building Performance Simulation
   - Reduced-Order Modeling
+  - LLM
   - Data-Efficient Learning
   - Transfer Learning
   - Digital Twins
