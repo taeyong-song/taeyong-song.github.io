@@ -1,0 +1,19 @@
+{% assign person = site.author %}
+<aside aria-label="Researcher profile" class="identity">
+  <div class="profile">
+    <img class="portrait" width="162" height="162" src="{{ person.avatar | prepend: '/images/' | relative_url }}" alt="{{ person.name }}">
+    <div class="bio">
+      <p class="name">{{ person.name }}</p>
+      <p class="native" lang="ko">{{ person.name_ko }}</p>
+      <p class="role">{{ person.role }}</p>
+      <a href="{{ person.lab_url }}" target="_blank" rel="noopener">{{ person.lab }}</a>
+      <p>{{ person.university }}</p>
+    </div>
+    <div class="connect">
+      {% if cv %}<a href="{{ cv.url | relative_url }}" target="_blank" rel="noopener">{% include research-icon.html name="file" %}Curriculum Vitae</a>{% endif %}
+      {% if person.googlescholar %}<a href="{{ person.googlescholar | escape }}" target="_blank" rel="noopener"><img class="icon" width="18" height="18" src="{{ '/images/google-scholar-icon.png' | relative_url }}" alt="">Google Scholar</a>{% endif %}
+      {% if person.github %}<a href="https://github.com/{{ person.github }}" target="_blank" rel="noopener">{% include research-icon.html name="github" %}GitHub</a>{% endif %}
+      {% if person.linkedin_url %}<a href="{{ person.linkedin_url | escape }}" target="_blank" rel="noopener">{% include research-icon.html name="linkedin" %}LinkedIn</a>{% endif %}
+    </div>
+  </div>
+</aside>

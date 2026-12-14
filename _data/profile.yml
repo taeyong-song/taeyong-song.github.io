@@ -13,8 +13,8 @@ cv:
     - 송태용
 
 about:
-  - I am a Ph.D. student in the Building Simulation Lab (BS Lab) at Seoul National University (SNU), advised by Professor Cheol-Soo Park. My research sits at the intersection of building physics, building performance simulation, and artificial intelligence.
-  - I am interested in developing physically meaningful and transferable models grounded in data across building systems, performance, and operations.
+  - I’m a Ph.D. student in the [Building Simulation Lab](https://bs.snu.ac.kr/) at Seoul National University (SNU), advised by Prof. Cheol-Soo Park.
+  - I combine **building physics** and **machine learning** to predict indoor temperatures and estimate how much energy individual building systems use, even when only a few sensors are available.
 
 research_interests:
   - Physics-Embedded ML
@@ -45,6 +45,7 @@ publications:
     authors: Chul-Hong Park, Seongkwon Cho, Tae Yong Song, Seon-Young Heo, Junu Lee, and Cheol-Soo Park
     venue: "Journal of Building Performance Simulation, 19(2), 277–288"
     year: 2025
+    illustration: /images/room-study.webp
     doi: https://doi.org/10.1080/19401493.2025.2542352
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=ko&user=0S4eAMwAAAAJ&citation_for_view=0S4eAMwAAAAJ:2osOgNQ5qMEC
     selected: true
@@ -75,7 +76,7 @@ publications:
 
   - title: Curated Intelligence for Visual Inference and Deterministic Logic toward Automatic BEM
     authors: Tae Yong Song, Jin-Hong Kim, Seung-Ju Lee, Soo-Kyung Kim, Hyun-Chul Park, Kyung-Jae Kim, and Cheol-Soo Park
-    venue: Proceedings of the 7th Building Simulation Applications Conference, pp. ??–??, June 24–26, Bozen-Bolzano, Italy
+    venue: Proceedings of the 7th Building Simulation Applications Conference, June 24–26, Bozen-Bolzano, Italy
     year: 2026
     selected: false
     category: international_conference
@@ -87,6 +88,7 @@ publications:
     cv_authors: Tae Yong Song, Jin-Hong Kim, Soo-Kyung Kim, Hyun-Chul Park, Kyung-Jae Kim, and Cheol-Soo Park
     cv_venue: Proceedings of the 2026 Spring Annual Conference of the Architectural Institute of Korea, 46(1), 829–830
     award: 우수발표논문상
+    id: aik-2026
     cv_award: Outstanding Presentation Paper Award
     year: 2026
     date: "2026.04.28"
@@ -101,6 +103,8 @@ publications:
     cv_authors: Tae Yong Song and Cheol-Soo Park
     cv_venue: Proceedings of the 2026 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems, pp. 57–58, October 2, 2026, Songdo Convensia, Incheon
     award: 우수논문발표상
+    id: kiaebs-2026
+    record_url: https://www.auric.or.kr/User/rdoc/DocRdoc.aspx?dn=456961&returnVal=RD_R
     cv_award: Best Paper Presentation Award
     year: 2026
     date: "2026.10.02"
@@ -170,6 +174,9 @@ honors:
   - year: 2026
     date: "2026.10.02"
     title: 우수논문발표상
+    publication_id: kiaebs-2026
+    event: KIAEBS Fall Conference
+    topic: Estimating electricity use by individual air handling units with limited sensor data
     cv_title: Best Paper Presentation Award
     proceedings: 한국건축친환경설비학회 2026 추계학술발표대회 — 제한적 센서 환경에서 건물 물리 정보들과 RC 네트워크를 결합한 디퓨전 모델의 개별 공조기 전력 소비량 추정
     cv_proceedings: 2026 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems — Individual Air-Conditioner Power Consumption Estimation Using a Diffusion Model Integrating Building Physics Information and an RC Network under Limited Sensor Availability
@@ -177,6 +184,9 @@ honors:
   - year: 2026
     date: "2026.04.28"
     title: 우수발표논문상
+    publication_id: aik-2026
+    event: AIK Spring Conference
+    topic: Automating the conversion of building information models into energy models
     cv_title: Outstanding Presentation Paper Award
     proceedings: 대한건축학회 2026 춘계학술발표대회논문집, 제46권 제1호
     cv_proceedings: Proceedings of the 2026 Spring Annual Conference of the Architectural Institute of Korea, Vol. 46, No. 1

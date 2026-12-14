@@ -1,5 +1,5 @@
 ---
-layout: archive
+layout: research
 title: "Sitemap"
 permalink: /sitemap/
 author_profile: true

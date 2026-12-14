@@ -1,0 +1,25 @@
+{% assign paper = include.paper %}
+{% assign destination = paper.doi | default: paper.record_url | default: paper.scholar_url %}
+<article class="paper{% if include.featured %} featured{% endif %}" data-year="{{ paper.year }}"{% if paper.id %} id="{{ paper.id }}"{% endif %}>
+  {% if include.featured and paper.illustration %}
+    <img alt="" class="paper-art" src="{{ paper.illustration | relative_url }}" width="200" height="150">
+  {% endif %}
+  <div class="paper-body">
+    <div class="kicker">{% if include.featured %}Journal article <span>·</span> {% endif %}{{ paper.year }}</div>
+    <div {% if paper.category contains 'domestic' %}lang="ko"{% endif %}>
+      <h3>
+        {% if destination %}<a href="{{ destination | escape }}" target="_blank" rel="noopener">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}
+      </h3>
+      <p class="authors">{{ paper.authors | escape | replace: "Tae Yong Song", "<strong>Tae Yong Song</strong>" | replace: "Song, T. Y.", "<strong>Song, T. Y.</strong>" | replace: "송태용", "<strong>송태용</strong>" }}</p>
+      <p class="venue">{{ paper.venue | escape }}</p>
+    </div>
+    <div class="tools">
+      {% if paper.doi %}<a href="{{ paper.doi | escape }}" target="_blank" rel="noopener">{% include research-icon.html name="link" %} DOI</a>{% endif %}
+      {% if paper.record_url %}<a href="{{ paper.record_url | escape }}" target="_blank" rel="noopener">{% include research-icon.html name="external" %} AURIC</a>{% endif %}
+      {% if paper.scholar_url %}<a href="{{ paper.scholar_url | escape }}" target="_blank" rel="noopener">{% include research-icon.html name="external" %} Scholar</a>{% endif %}
+      <button type="button" class="cite" aria-haspopup="dialog" aria-label="Cite {{ paper.title | escape }}">{% include research-icon.html name="quote" %} Cite</button>
+      {% if paper.award %}<a class="distinction" href="{{ '/honors/' | relative_url }}#award-{{ paper.id }}" lang="ko">★ {{ paper.award }}</a>{% endif %}
+    </div>
+    <template class="citation">{{ paper.authors | escape }}. ({{ paper.year }}). {{ paper.title | escape }}. {{ paper.venue | escape }}.{% if paper.doi %} {{ paper.doi | escape }}{% endif %}</template>
+  </div>
+</article>

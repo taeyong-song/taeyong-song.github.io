@@ -23,8 +23,13 @@ repository               : "taeyong-song/taeyong-song.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.jpg"
+  avatar           : "profile-540.webp"
   name             : "Tae Yong Song"
+  name_ko          : "송태용"
+  role             : "Ph.D. Student"
+  lab              : "Building Simulation Lab"
+  lab_url          : "https://bs.snu.ac.kr/"
+  university       : "Seoul National University"
   pronouns         : # example: "she/her"  
   bio              : "Ph.D. student in the Building Simulation Lab (BS Lab) at Seoul National University (SNU)."
   location         :

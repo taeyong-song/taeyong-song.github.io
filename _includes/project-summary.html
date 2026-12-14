@@ -1,0 +1,12 @@
+{% assign project = include.project %}
+<article class="project" id="project-{{ project.sort_date | date: '%Y-%m-%d' }}">
+  <div class="project-meta">
+    <span class="period">{{ project.period }}</span>
+    <span>{{ project.sponsor | escape }}</span>
+  </div>
+  <h3>{% if include.preview %}<a href="{{ '/research-projects/' | relative_url }}#project-{{ project.sort_date | date: '%Y-%m-%d' }}">{{ project.title | escape }}</a>{% else %}{{ project.title | escape }}{% endif %}</h3>
+  {% unless include.preview %}
+    <p>{{ project.description | default: project.summary | escape }}</p>
+    {% if project.image %}<img src="{{ project.image | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">{% endif %}
+  {% endunless %}
+</article>

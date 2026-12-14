@@ -1,0 +1,59 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/research-mark.svg' | relative_url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+  <script>
+    const root = document.documentElement;
+    try {
+      const saved = localStorage.getItem('theme');
+      if (['light','dark'].includes(saved)) root.dataset.theme = saved;
+    } catch {}
+    if (!root.dataset.theme) root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  </script>
+  <script src="{{ '/assets/js/research.js' | relative_url }}" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  {% assign cv = site.data.navigation.main | where: 'title', 'CV' | first %}
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/images/research-mark.svg' | relative_url }}" width="34" height="34" alt="">{{ site.title }}</a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+        {% for item in site.data.navigation.main %}
+          {% unless item.title == 'CV' %}
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          {% endunless %}
+        {% endfor %}
+      </nav>
+      <div class="actions">
+        {% if cv %}<a class="cv-link" href="{{ cv.url | relative_url }}" target="_blank" rel="noopener" aria-label="View CV (PDF)">CV {% include research-icon.html name="external" %}</a>{% endif %}
+        <button type="button" class="icon-btn theme" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="moon">{% include research-icon.html name="moon" %}</span><span class="sun">{% include research-icon.html name="sun" %}</span>
+        </button>
+        <button class="icon-btn menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" type="button">
+          {% include research-icon.html name="menu" %}{% include research-icon.html name="close" %}
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap spread{% if page.url == '/' %} home{% endif %}">
+    {% include researcher.html %}
+    <main id="main">
+      {% if page.url != '/' %}<h1>{{ page.title }}</h1>{% endif %}
+      {{ content }}
+    </main>
+  </div>
+  <footer class="wrap footer">
+    <span>© {{ site.time | date: '%Y' }} {{ site.name }}</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

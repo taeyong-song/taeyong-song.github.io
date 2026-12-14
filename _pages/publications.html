@@ -1,58 +1,47 @@
 ---
-layout: archive
-title: "Publications"
+layout: research
+title: Publications
 permalink: /publications/
-author_profile: true
 ---
-
-{% assign profile = site.data.profile %}
-
-<p>Publication details and citation updates are also available on
-  <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>.
-</p>
-
+{% assign records = site.data.profile.publications %}
 {% assign categories = "international_journal|International Journal,domestic_journal|Domestic Journal,international_conference|International Conference,domestic_conference|Domestic Conference" | split: "," %}
-
-<div class="publication-groups">
-{% for category_pair in categories %}
-  {% assign category = category_pair | split: "|" %}
-  {% assign category_key = category[0] %}
-  {% assign category_title = category[1] %}
-  {% assign entries = profile.publications | where: "category", category_key | sort: "year" | reverse %}
-
-  <section class="publication-category{% if entries.size == 0 %} publication-category--empty{% endif %}">
-    <header class="publication-category__header">
-      <span class="publication-category__index">0{{ forloop.index }}</span>
-      <h2>{{ category_title }}</h2>
-      <span class="publication-category__count">{{ entries.size }}</span>
-    </header>
+<div class="library">
+  <div class="finder">
+    <label>{% include research-icon.html name="search" %}<input id="search" type="search" placeholder="Search papers" aria-label="Search titles, authors and venues"></label>
+    <select id="year" aria-label="Filter by year">
+      <option value="">All years</option>
+      {% assign years = records | map: "year" | uniq | sort | reverse %}
+      {% for year in years %}<option>{{ year }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="filters" aria-label="Publication type" role="group">
+    <button type="button" aria-pressed="true" data-category="">All <span>{{ records.size }}</span></button>
+    {% for pair in categories %}
+      {% assign group = pair | split: "|" %}
+      {% assign count = records | where: "category", group[0] | size %}
+      {% if count > 0 %}<button type="button" data-category="{{ group[0] }}" aria-pressed="false">{{ group[1] }} <span>{{ count }}</span></button>{% endif %}
+    {% endfor %}
+  </div>
+  <span class="sr-only" role="status" id="matches"></span>
+  {% for pair in categories %}
+    {% assign group = pair | split: "|" %}
+    {% assign entries = records | where: "category", group[0] %}
     {% if entries.size > 0 %}
-      {% for publication in entries %}
-      <article class="publication-record">
-        <div class="publication-record__year">{{ publication.year }}</div>
-        <div class="publication-record__body">
-          <h3 class="publication-record__title">
-            {% if publication.scholar_url and publication.category contains "conference" %}
-              <a href="{{ publication.scholar_url }}" target="_blank" rel="noopener">{{ publication.title }}</a>
-            {% elsif publication.doi %}
-              <a href="{{ publication.doi }}" target="_blank" rel="noopener">{{ publication.title }}</a>
-            {% elsif publication.scholar_url %}
-              <a href="{{ publication.scholar_url }}" target="_blank" rel="noopener">{{ publication.title }}</a>
-            {% else %}
-              {{ publication.title }}
-            {% endif %}
-          </h3>
-          <p class="publication-record__authors">{{ publication.authors | replace: "Tae Yong Song", "<strong>Tae Yong Song</strong>" | replace: "Song, T. Y.", "<strong>Song, T. Y.</strong>" | replace: "송태용", "<strong>송태용</strong>" }}</p>
-          <p class="publication-record__venue">
-            {{ publication.venue }}
-            {% if publication.award %}<span class="publication-record__award">★ {{ publication.award }}</span>{% endif %}
-          </p>
-        </div>
-      </article>
+    <section class="section collection" data-group="{{ group[0] }}">
+      <header class="section-head"><h2>{{ group[1] }}</h2></header>
+      {% assign year_groups = entries | group_by: 'year' | sort: 'name' | reverse %}
+      {% for year in year_groups %}
+        {% assign papers = year.items | sort: 'date' | reverse %}
+        {% for entry in papers %}
+          {% include paper.html paper=entry %}
+        {% endfor %}
       {% endfor %}
-    {% else %}
-      <p class="publication-category__empty">No entries yet.</p>
+    </section>
     {% endif %}
-  </section>
-{% endfor %}
+  {% endfor %}
+  <div class="empty" hidden>
+    <p>No publications match these filters.</p>
+    <button type="button" id="reset">Clear filters</button>
+  </div>
 </div>
+{% include citation.html %}

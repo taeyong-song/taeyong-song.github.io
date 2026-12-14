@@ -1,0 +1,18 @@
+<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% case include.name %}
+  {% when 'moon' %}<path d="M20.5 14.1A9 9 0 0 1 9.9 3.5a8.9 8.9 0 1 0 10.6 10.6Z"/>
+  {% when 'sun' %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  {% when 'menu' %}<path d="M3 6h18M3 12h18M3 18h18"/>
+  {% when 'close' %}<path d="m6 6 12 12m0-12L6 18"/>
+  {% when 'external' %}<path d="M6 18 18 6M7 6h11v11"/>
+  {% when 'download' %}<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+  {% when 'file' %}<path d="M5 2h9l5 5v15H5zm9 0v6h5M9 12h6m-6 4h6"/>
+  {% when 'link' %}<path d="M10 13a5 5 0 0 0 7.4.3l3-3a5 5 0 0 0-7-7l-1.7 1.6M14 11a5 5 0 0 0-7.4-.3l-3 3a5 5 0 0 0 7 7l1.7-1.6"/>
+  {% when 'quote' %}<path fill="currentColor" stroke="none" d="M3 18v-6q0-7 8-8v3q-4 1-4 5h4v6zm11 0v-6q0-7 8-8v3q-4 1-4 5h4v6z"/>
+  {% when 'copy' %}<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>
+  {% when 'search' %}<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
+  {% when 'award' %}<circle cx="12" cy="8.5" r="6"/><path d="m8 13-2 9 6-3 6 3-2-9"/><path fill="currentColor" stroke="none" d="m12 5 1.1 2.3 2.6.4-1.9 1.8.4 2.5-2.2-1.2L9.8 12l.4-2.5-1.9-1.8 2.6-.4z"/>
+  {% when 'github' %}<path fill="currentColor" stroke="none" d="M12 .8A11.5 11.5 0 0 0 8.4 23.2c.6.1.8-.2.8-.6v-2.2c-3.4.8-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.3-3.3c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a11.8 11.8 0 0 1 6.2 0C18 4.3 19 4.6 19 4.6c.7 1.7.3 3 .1 3.3a4.6 4.6 0 0 1 1.3 3.3c0 4.7-2.9 5.7-5.6 6 .5.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"/>
+  {% when 'linkedin' %}<rect width="21" height="21" x="1.5" y="1.5" rx="2.4" fill="#1174ab" stroke="none"/><path stroke="#fff" stroke-width="2.7" stroke-linecap="butt" d="M6.5 9.7v9M11 9.7v9m0-5.3c.2-4.1 6.7-5.1 6.7.2v5.1"/><circle cx="6.5" cy="6.4" r="1.6" fill="#fff" stroke="none"/>
+{% endcase %}
+</svg>

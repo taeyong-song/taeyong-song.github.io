@@ -1,5 +1,5 @@
 ---
-layout: archive
+layout: research
 title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
@@ -7,6 +7,7 @@ redirect_from:
   - /resume
 ---
 
-My academic CV is available as a PDF.
-
-[View CV (PDF)](/files/cv/tae-yong-song-cv.pdf){: .btn .btn--primary }
+<div class="tools">
+  <a href="{{ '/files/cv/tae-yong-song-cv.pdf' | relative_url }}" target="_blank" rel="noopener">{% include research-icon.html name="file" %} View CV (PDF)</a>
+  <a href="{{ '/files/cv/tae-yong-song-cv.pdf' | relative_url }}" download>{% include research-icon.html name="download" %} Download CV</a>
+</div>
